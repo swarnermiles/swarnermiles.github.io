@@ -1,0 +1,62 @@
+---
+layout: default
+---
+<article class="project">
+  <header class="project-header">
+    <a class="back-link" href="{{ '/projects/' | relative_url }}">All projects</a>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="project-summary">{{ page.summary | escape }}</p>
+    {% if page.hours or page.tags.size > 0 %}
+    <div class="project-meta">
+      {% if page.hours %}<span>{{ page.hours }} project hours</span>{% endif %}
+      {% if page.tags.size > 0 %}
+      <ul class="project-tags" aria-label="Project tags">
+        {% for tag in page.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endif %}
+  </header>
+
+  {% if page.image %}
+  <img class="project-hero" src="{{ page.image | relative_url | uri_escape | escape }}" alt="{{ page.title | escape }} project image" decoding="async">
+  {% endif %}
+
+  <div class="project-description">
+    {{ content }}
+  </div>
+
+  {% if page.release_url %}
+  <p class="project-download"><a class="button" href="{{ page.release_url | escape }}">CAD release</a></p>
+  {% endif %}
+
+  {% if page.images.size > 0 %}
+  <section class="project-section" aria-labelledby="photos">
+    <h2 id="photos">Project photos</h2>
+    <ul class="photo-grid">
+      {% for path in page.images %}
+      {% assign image_url = path | relative_url | uri_escape | escape %}
+      <li>
+        <a href="{{ image_url }}">
+          <img src="{{ image_url }}" alt="{{ page.title | escape }} photo {{ forloop.index }}" loading="lazy" decoding="async">
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if page.sketchfab %}
+  <section class="project-section" aria-labelledby="model">
+    <h2 id="model">3D model</h2>
+    <iframe class="project-embed" src="{{ page.sketchfab | escape }}" title="{{ page.title | escape }} 3D model" allow="fullscreen; xr-spatial-tracking" allowfullscreen loading="lazy"></iframe>
+  </section>
+  {% endif %}
+
+  {% if page.slides %}
+  <section class="project-section" aria-labelledby="slides">
+    <h2 id="slides">Presentation</h2>
+    <iframe class="project-embed" src="{{ page.slides | escape }}" title="{{ page.title | escape }} presentation" allowfullscreen loading="lazy"></iframe>
+  </section>
+  {% endif %}
+</article>
