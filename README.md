@@ -1,0 +1,40 @@
+# Miles Swarner’s portfolio
+
+This static Jekyll site uses the GitHub Pages gem. Install Ruby 3.3 and Bundler. On Windows, use RubyInstaller with Devkit.
+
+```sh
+bundle install
+bundle exec jekyll serve
+```
+
+Open `http://localhost:4000/`. Run `bundle exec jekyll build` to generate `_site/`.
+
+## Add a project
+
+1. Put the photos in `photos/projects/<slug>/`.
+2. Create `_projects/<slug>.md` with the front matter below, then write the description in Markdown.
+3. Set `gallery_order` to an unused number. Lower numbers appear first. Keep the permalink stable after publishing, including its letter case.
+
+```yaml
+---
+title: "Project title"
+slug: "my-project"
+permalink: /projects/my-project/
+gallery_order: 9
+summary: "One-sentence description."
+thumbnail: "/photos/projects/my-project/thumbnail.webp"
+image: "/photos/projects/my-project/hero.webp"
+images:
+  - "/photos/projects/my-project/hero.webp"
+  - "/photos/projects/my-project/detail.webp"
+tags:
+  - CAD
+hours: 10
+---
+```
+
+The gallery uses `thumbnail`. The detail page uses `image` for the lead photo and shows `images` in order. Add `slides` or `sketchfab` for a presentation or model embed.
+
+## Link a CAD release
+
+Publish the CAD files as assets on a GitHub Release in their project repository. Add `release_url` to the project’s front matter using the tagged release page URL, for example `https://github.com/OWNER/REPO/releases/tag/v1.0.0`. The project page displays a **CAD release** link when this field is set.

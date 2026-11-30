@@ -1,0 +1,18 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+<h1 class="page-title">Projects</h1>
+
+<ul class="project-grid">
+  {% assign projects = site.projects | sort: "gallery_order" %}
+  {% for project in projects %}
+  <li>
+    <a class="project-card" href="{{ project.url | relative_url }}">
+      <img src="{{ project.thumbnail | relative_url | uri_escape | escape }}" alt="" decoding="async">
+      <span>{{ project.title | escape }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
