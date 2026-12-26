@@ -9,6 +9,10 @@ image: "/photos/projects/arch-club/cnc-router.webp"
 images:
   - "/photos/projects/arch-club/cnc-router.webp"
   - "/photos/projects/arch-club/plywood-sheet.webp"
+cam_images:
+  - "/photos/projects/arch-club/aizo-cam-root.jpg"
+  - "/photos/projects/arch-club/aizo-cam-contour.jpg"
+  - "/photos/projects/arch-club/aizo-cam-simulation.jpg"
 tags:
   - "CNC routing"
   - "Fusion 360 Manufacture"

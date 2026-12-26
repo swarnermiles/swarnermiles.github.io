@@ -26,6 +26,22 @@ layout: default
     {{ content }}
   </div>
 
+  {% if page.cam_images.size > 0 %}
+  <section class="project-section" aria-labelledby="cam-views">
+    <h2 id="cam-views">Fusion CAM views</h2>
+    <ul class="photo-grid">
+      {% for path in page.cam_images %}
+      {% assign image_url = path | relative_url | uri_escape | escape %}
+      <li>
+        <a href="{{ image_url }}">
+          <img src="{{ image_url }}" alt="{{ page.title | escape }} Fusion CAM view {{ forloop.index }}" loading="lazy" decoding="async">
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
   {% if page.release_url %}
   <p class="project-download"><a class="button" href="{{ page.release_url | escape }}">CAD release</a></p>
   {% endif %}
