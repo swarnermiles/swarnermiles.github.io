@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">First-pass cantilever sizing equations for the snap-fit tongue</title>
+  <desc id="desc">Rectangular tongue second moment, elastic tip deflection, solved tip force, and root bending stress. Symbols are defined below; no measured dimensions or material values are implied.</desc>
+  <rect width="1200" height="760" rx="24" fill="#1d2024" stroke="#373c43" stroke-width="2"/>
+  <text x="64" y="78" fill="#f3f2ed" font-family="system-ui,Segoe UI,sans-serif" font-size="31" font-weight="700">Snap-fit tongue · first-pass beam model</text>
+  <text x="64" y="113" fill="#b1b6bd" font-family="system-ui,Segoe UI,sans-serif" font-size="18">Per tongue · rectangular cantilever · linear elastic · small tip deflection</text>
+
+  <g font-family="Cambria Math,STIX Two Math,serif" fill="#f3f2ed">
+    <text x="82" y="198" font-size="25" fill="#c8e69b" font-family="system-ui,Segoe UI,sans-serif" font-weight="650">01 · SECTION PROPERTY</text>
+    <text x="88" y="268" font-size="39">I =</text>
+    <text x="165" y="249" font-size="35">b t³</text>
+    <line x1="155" y1="260" x2="255" y2="260" stroke="#f3f2ed" stroke-width="2"/>
+    <text x="187" y="300" font-size="31">12</text>
+
+    <text x="82" y="378" font-size="25" fill="#c8e69b" font-family="system-ui,Segoe UI,sans-serif" font-weight="650">02 · FLEXURE FORCE</text>
+    <text x="88" y="446" font-size="35">δ =</text>
+    <text x="176" y="427" font-size="31">F L³</text>
+    <line x1="164" y1="438" x2="278" y2="438" stroke="#f3f2ed" stroke-width="2"/>
+    <text x="180" y="478" font-size="29">3 E I</text>
+    <text x="320" y="447" font-size="31" fill="#c8e69b">⇒</text>
+    <text x="378" y="446" font-size="35">F =</text>
+    <text x="477" y="427" font-size="31">3 E I δ</text>
+    <line x1="462" y1="438" x2="617" y2="438" stroke="#f3f2ed" stroke-width="2"/>
+    <text x="512" y="478" font-size="29">L³</text>
+    <text x="650" y="447" font-size="31" fill="#c8e69b">=</text>
+    <text x="712" y="427" font-size="30">E b t³ δ</text>
+    <line x1="698" y1="438" x2="883" y2="438" stroke="#f3f2ed" stroke-width="2"/>
+    <text x="758" y="478" font-size="29">4 L³</text>
+
+    <text x="82" y="558" font-size="25" fill="#c8e69b" font-family="system-ui,Segoe UI,sans-serif" font-weight="650">03 · ROOT BENDING STRESS</text>
+    <text x="88" y="628" font-size="34">σ<tspan baseline-shift="sub" font-size="23">max</tspan> =</text>
+    <text x="230" y="609" font-size="29">6 F L</text>
+    <line x1="218" y1="620" x2="351" y2="620" stroke="#f3f2ed" stroke-width="2"/>
+    <text x="241" y="660" font-size="27">b t²</text>
+    <text x="382" y="628" font-size="30" fill="#c8e69b">=</text>
+    <text x="450" y="609" font-size="29">3 E t δ</text>
+    <line x1="438" y1="620" x2="598" y2="620" stroke="#f3f2ed" stroke-width="2"/>
+    <text x="486" y="660" font-size="27">2 L²</text>
+  </g>
+
+  <line x1="910" y1="158" x2="910" y2="664" stroke="#373c43" stroke-width="2"/>
+  <g font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#b1b6bd">
+    <text x="950" y="195" fill="#f3f2ed" font-size="20" font-weight="650">Symbols</text>
+    <text x="950" y="240"><tspan fill="#c8e69b" font-weight="700">b</tspan><tspan dx="14">tongue width</tspan></text>
+    <text x="950" y="284"><tspan fill="#c8e69b" font-weight="700">t</tspan><tspan dx="14">tongue thickness</tspan></text>
+    <text x="950" y="328"><tspan fill="#c8e69b" font-weight="700">L</tspan><tspan dx="14">free flexure length</tspan></text>
+    <text x="950" y="372"><tspan fill="#c8e69b" font-weight="700">E</tspan><tspan dx="14">elastic modulus</tspan></text>
+    <text x="950" y="416"><tspan fill="#c8e69b" font-weight="700">δ</tspan><tspan dx="14">required tip travel</tspan></text>
+    <text x="950" y="460"><tspan fill="#c8e69b" font-weight="700">F</tspan><tspan dx="14">tip force</tspan></text>
+    <text x="950" y="504"><tspan fill="#c8e69b" font-weight="700">I</tspan><tspan dx="14">area moment</tspan></text>
+    <text x="950" y="548"><tspan fill="#c8e69b" font-weight="700">σmax</tspan><tspan dx="14">root stress</tspan></text>
+  </g>
+  <rect x="64" y="696" width="1072" height="1" fill="#373c43"/>
+  <text x="64" y="731" fill="#b1b6bd" font-family="system-ui,Segoe UI,sans-serif" font-size="16">Symbolic sizing only · no material properties or measured part dimensions are assumed</text>
+</svg>

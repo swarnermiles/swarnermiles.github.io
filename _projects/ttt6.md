@@ -5,11 +5,12 @@ permalink: "/projects/ttt6/"
 gallery_order: 11
 summary: "A MATLAB tic-tac-toe assignment grew into a 216-cell, LED-lit physical model for visualizing a 6×6×6 strategy."
 thumbnail: "/photos/projects/ttt6/display-render.webp"
-image: "/photos/projects/ttt6/display-render.webp"
+image: "/photos/projects/ttt6/snapfit-front.png"
 images:
   - "/photos/projects/ttt6/printed-modules.webp"
   - "/photos/projects/ttt6/printed-connector.webp"
   - "/photos/projects/ttt6/led-alpha-test.webp"
+  - "/photos/projects/ttt6/snapfit-isometric.png"
 tags:
   - "MATLAB"
   - "3D printing"
@@ -41,17 +42,30 @@ For the alpha test, we temporarily mounted an addressable LED string along a car
 
 The connector uses a compliant tongue that deflects over a lead-in and catches behind a retaining shoulder. A first-pass sizing model treats the flexure as a rectangular cantilever with width `b`, thickness `t`, free length `L`, elastic modulus `E`, and required tip deflection `δ`.
 
-For a small elastic deflection under a tip load:
+![Cantilever equations used for first-pass snap-fit sizing, with the symbols identified and no project dimensions assumed.](/photos/projects/ttt6/cantilever-equations.svg)
 
-- Second moment of area: `I = b t³ / 12`
-- Tip force: `F = 3 E I δ / L³ = E b t³ δ / (4 L³)`
-- Root bending stress: `σ = 6 F L / (b t²) = 3 E t δ / (2 L²)`
+The model estimates the force per tongue needed for the snap travel and the maximum bending stress at its root. A longer or thinner tongue lowers insertion force; increasing thickness raises stiffness quickly. These equations are a first-pass guide, not a strength result for the printed part.
 
-These relations show the design tradeoff: a longer or thinner tongue needs less insertion force, while thickness raises stiffness quickly. They are a first-pass guide, not a strength result for the printed part.
+The SolidWorks connector is an imported STEP body with no named design dimensions or equations. I have kept this calculation symbolic instead of assigning guessed material properties or measurements.
 
-![Concept cross section of a flexible snap-fit tongue, lead-in ramp, and retaining shoulder. Dimensions are symbolic and the drawing is not to scale.](/photos/projects/ttt6/snapfit-section.svg)
+<details>
+<summary>Equation text and derivation</summary>
+<p><code>I = b t³ / 12</code></p>
+<p><code>δ = F L³ / (3 E I)</code>, so <code>F = 3 E I δ / L³ = E b t³ δ / (4 L³)</code>.</p>
+<p><code>σmax = 6 F L / (b t²) = 3 E t δ / (2 L²)</code>.</p>
+</details>
 
-The section is schematic rather than a dimensioned view of the CAD. Final fit and retention depend on the print material, layer orientation, clearances, and repeated-cycle behavior. Those details still need to be checked against the CAD and physical prototype.
+## SolidWorks connector views
+
+[![SolidWorks front view of the snap-fit connector model.](/photos/projects/ttt6/snapfit-front.png)](/photos/projects/ttt6/snapfit-front.png)
+
+*Front view captured from the connector model in SolidWorks.*
+
+[![SolidWorks drawing showing longitudinal section A–A and transverse section B–B through the connector.](/photos/projects/ttt6/snapfit-sections-a-b.png)](/photos/projects/ttt6/snapfit-sections-a-b.png)
+
+*Section A–A follows the long axis; section B–B cuts across the center. Both views were generated from the current SolidWorks connector geometry.*
+
+The section views expose the connector’s internal profile, but they are not dimensioned manufacturing drawings. Final fit and retention depend on the print material, layer orientation, clearances, and repeated-cycle behavior. Those details still need to be checked against the CAD and physical prototype.
 
 ## Status
 
