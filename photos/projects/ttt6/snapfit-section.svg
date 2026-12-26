@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Concept cross section of a printed snap fit</title>
+  <desc id="desc">A flexible cantilever tongue deflects over a lead-in ramp and springs back behind a retaining shoulder. Dimensions are symbolic, not measured.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#9ae6d2"/></marker>
+    <pattern id="hatch" width="12" height="12" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="12" stroke="#8fa2b5" stroke-width="3" opacity=".36"/></pattern>
+  </defs>
+  <rect width="1200" height="720" rx="32" fill="#101b27"/>
+  <text x="72" y="82" fill="#f3f7fa" font-family="Arial,sans-serif" font-size="31" font-weight="700">Snap-fit concept · section view</text>
+  <text x="72" y="119" fill="#a8bac8" font-family="Arial,sans-serif" font-size="18">Cantilever tongue flexes during assembly, then catches behind a shoulder</text>
+
+  <!-- Fixed printed body and cantilever arm -->
+  <path d="M155 540V220H425V300H385V494Q385 520 411 520H498V586H155Z" fill="#263b4d" stroke="#b4c7d5" stroke-width="4"/>
+  <path d="M155 540V220H425V300H385V494Q385 520 411 520H498V586H155Z" fill="url(#hatch)"/>
+  <!-- Mating part with a lead-in ramp and retaining shoulder -->
+  <path d="M650 586V478H735L804 408H937V289H1045V586Z" fill="#235d59" stroke="#9ae6d2" stroke-width="4"/>
+  <path d="M650 586V478H735L804 408H937V289H1045V586Z" fill="url(#hatch)"/>
+  <!-- Deflected position shown as dashed outline -->
+  <path d="M385 494Q385 520 411 520H676" fill="none" stroke="#f6bd60" stroke-width="11" stroke-dasharray="13 10"/>
+  <path d="M498 520H735L804 408" fill="none" stroke="#f3f7fa" stroke-width="13" stroke-linejoin="round"/>
+  <circle cx="385" cy="494" r="10" fill="#f6bd60"/>
+
+  <!-- Symbolic dimension arrows -->
+  <line x1="340" y1="447" x2="340" y2="305" stroke="#9ae6d2" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="306" y="385" fill="#9ae6d2" font-family="Arial,sans-serif" font-size="23" font-weight="700">t</text>
+  <line x1="390" y1="245" x2="720" y2="245" stroke="#9ae6d2" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="548" y="232" fill="#9ae6d2" font-family="Arial,sans-serif" font-size="23" font-weight="700">L</text>
+  <line x1="548" y1="518" x2="548" y2="452" stroke="#9ae6d2" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="565" y="490" fill="#9ae6d2" font-family="Arial,sans-serif" font-size="23" font-weight="700">δ</text>
+
+  <text x="176" y="635" fill="#dbe7ee" font-family="Arial,sans-serif" font-size="18">Fixed body</text>
+  <text x="400" y="575" fill="#dbe7ee" font-family="Arial,sans-serif" font-size="18">Flexible tongue</text>
+  <text x="765" y="372" fill="#dbe7ee" font-family="Arial,sans-serif" font-size="18">Lead-in ramp</text>
+  <text x="900" y="267" fill="#dbe7ee" font-family="Arial,sans-serif" font-size="18">Retaining shoulder</text>
+  <line x1="741" y1="379" x2="790" y2="420" stroke="#dbe7ee" stroke-width="2"/>
+  <line x1="951" y1="275" x2="939" y2="302" stroke="#dbe7ee" stroke-width="2"/>
+
+  <rect x="72" y="660" width="1056" height="1" fill="#344858"/>
+  <text x="72" y="691" fill="#a8bac8" font-family="Arial,sans-serif" font-size="16">Schematic only · variables are not measured project dimensions · not to scale</text>
+</svg>
