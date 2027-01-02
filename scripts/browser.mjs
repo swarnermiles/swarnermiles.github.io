@@ -10,7 +10,15 @@ const dir = "_site";
 const engine = process.env.ENGINE || "chromium";
 const browser = await { chromium, firefox, webkit }[engine].launch({
   channel: process.env.CHANNEL,
-  args: engine === "chromium" ? ["--disable-gpu"] : [],
+  args:
+    engine === "chromium"
+      ? [
+          "--disable-gpu",
+          "--disable-partial-raster",
+          "--run-all-compositor-stages-before-draw",
+          "--disable-checker-imaging",
+        ]
+      : [],
 });
 const errors = [],
   audit = [],

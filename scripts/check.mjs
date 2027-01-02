@@ -33,7 +33,12 @@ let routes;
     for (const k of ["title", "summary", "slug", "permalink", "thumbnail", "gallery_order"])
       assert(p[k], f + " missing " + k);
     unique(p.permalink);
-    unique(p.gallery_order);
+    assert(
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(p.published_at) &&
+        Number.isFinite(Date.parse(p.published_at)),
+      f + " invalid publication time"
+    );
+    unique(p.published_at + "#" + p.gallery_order);
     inspect(p);
     routes.push(p.permalink);
   }

@@ -35,7 +35,12 @@ jobs:
           source: ./baseline
           destination: ./baseline/_site
       - name: Report generated site differences
-        run: diff -qr ../baseline/_site _site || test "$?" = 1
+        run: |
+          if [[ "$GITHUB_REF" == refs/heads/codex/portfolio-maintenance ]]; then
+            diff -qr ../baseline/_site _site
+          else
+            diff -qr ../baseline/_site _site || test "$?" = 1
+          fi
       - run: npx --no-install html-validate "_site/**/*.html"
 
       - run: npx --no-install playwright install --with-deps chromium firefox webkit

@@ -1,6 +1,6 @@
 # Architecture and design
 
-Jekyll renders _projects/*.md through _layouts/project.html and default.html. The gallery at projects/index.html sorts by gallery_order. Preserve case in permalinks. See CONTRIBUTING.md for media conventions. No site JavaScript is required.
+Jekyll renders _projects/*.md through _layouts/project.html and default.html. The gallery at projects/index.html sorts by published_at newest first, then gallery_order for ties. Preserve case in permalinks. See CONTRIBUTING.md for media conventions. No site JavaScript is required.
 
 The dark palette lives in assets/site.css. The shell is 72rem wide, with system fonts, #141619 background and #c8e69b accent. Keep the focus treatment, reduced-motion behavior and gallery order intact.
 
