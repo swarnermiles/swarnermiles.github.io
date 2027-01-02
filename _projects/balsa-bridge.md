@@ -2,6 +2,7 @@
 title: "PLTW: Balsa Wood Bridge"
 slug: "balsa-bridge"
 permalink: "/projects/balsa-bridge/"
+published_at: "2025-05-29T20:21:07Z"
 gallery_order: 7
 summary: "Exploration of statics and civil engineering principles."
 thumbnail: "/photos/projects/balsa-bridge/balsa (1).webp"

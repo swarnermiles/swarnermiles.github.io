@@ -2,6 +2,7 @@
 title: "PLTW: Compound Ballistics"
 slug: "compound-ballistics"
 permalink: "/projects/compound-ballistics/"
+published_at: "2025-05-29T20:21:07Z"
 gallery_order: 4
 summary: "Engineering class project - game design and simple mechanics."
 thumbnail: "/photos/projects/compound-ballistics/ballistics (1).webp"

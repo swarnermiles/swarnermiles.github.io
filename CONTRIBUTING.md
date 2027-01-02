@@ -24,7 +24,7 @@ Keep originals untouched. Save only public, web-ready copies in `photos/projects
 
 ## Add the page
 
-1. Check `_projects/` for an existing entry. Preserve its URL and order when updating. For a new entry, use a short lowercase hyphenated slug and the highest current `gallery_order` plus one unless Miles requests another position.
+1. Check `_projects/` for an existing entry. Preserve its URL and publication timestamp when updating. For a new entry, use a short lowercase hyphenated slug and set `published_at` to its first portfolio publication time as a quoted UTC timestamp. Set `gallery_order` to 1 unless multiple entries share the timestamp and need a specific order.
 2. Copy the [README front matter](README.md#add-a-project) into `_projects/<slug>.md`. Replace all sample values. Match the slug, permalink and case-sensitive media paths. Use a few relevant tags from similar projects. Remove unused fields.
 3. Put the card image in `thumbnail`, the lead in `image` and additional photos in `images`. Use `cam_images` only for Fusion CAM views. Existing public embeds use `sketchfab` or `slides`. Check [the layout](_layouts/project.html) for supported fields.
 4. Write Markdown below the closing `---`. The layout supplies the title and summary. [The gallery](projects/index.html) picks up the page automatically. Keep the existing layout and CSS.

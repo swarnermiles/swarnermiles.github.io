@@ -15,14 +15,15 @@ For a complete walkthrough, follow [CONTRIBUTING.md](CONTRIBUTING.md) to turn a 
 
 1. Put the photos in `photos/projects/<slug>/`.
 2. Create `_projects/<slug>.md` with the front matter below, then write the description in Markdown.
-3. Set `gallery_order` to an unused number. Lower numbers appear first. Keep the permalink stable after publishing, including its letter case.
+3. Set `published_at` to the project's first portfolio publication time as a quoted UTC timestamp. The gallery shows the newest entries first. Use `gallery_order` to order entries with the same timestamp, with lower numbers first. Keep the permalink stable after publishing, including its letter case.
 
 ```yaml
 ---
 title: "Project title"
 slug: "my-project"
 permalink: /projects/my-project/
-gallery_order: 9
+published_at: "2027-01-02T04:13:57Z"
+gallery_order: 1
 summary: "One-sentence description."
 thumbnail: "/photos/projects/my-project/thumbnail.webp"
 image: "/photos/projects/my-project/hero.webp"

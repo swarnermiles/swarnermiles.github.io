@@ -2,6 +2,7 @@
 title: "Stainless Steel Power Supply Plates"
 slug: "power-supply-manufacturing"
 permalink: "/projects/power-supply-manufacturing/"
+published_at: "2026-12-26T01:23:04Z"
 gallery_order: 10
 summary: "Coordinated an in-house laser-cut production run of stainless steel power supply plates for SRJC’s Mechatronics Department."
 thumbnail: "/photos/projects/power-supply-manufacturing/nested-parts.webp"

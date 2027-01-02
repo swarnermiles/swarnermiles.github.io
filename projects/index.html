@@ -6,13 +6,16 @@ permalink: /projects/
 <h1 class="page-title">Projects</h1>
 
 <ul class="project-grid">
-  {% assign projects = site.projects | sort: "gallery_order" %}
-  {% for project in projects %}
-  <li>
-    <a class="project-card" href="{{ project.url | relative_url }}">
-      <img src="{{ project.thumbnail | relative_url | uri_escape | escape }}" alt="" decoding="async">
-      <span>{{ project.title | escape }}</span>
-    </a>
-  </li>
+  {% assign publication_groups = site.projects | group_by: "published_at" | sort: "name" | reverse %}
+  {% for publication in publication_groups %}
+    {% assign projects = publication.items | sort: "gallery_order" %}
+    {% for project in projects %}
+      <li>
+        <a class="project-card" href="{{ project.url | relative_url }}">
+          <img src="{{ project.thumbnail | relative_url | uri_escape | escape }}" alt="" decoding="async">
+          <span>{{ project.title | escape }}</span>
+        </a>
+      </li>
+    {% endfor %}
   {% endfor %}
 </ul>
