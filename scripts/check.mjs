@@ -2,10 +2,10 @@ import fs from "node:fs";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { parse } from "yaml";
-import vm from "node:vm";
+
 const read = (p) => fs.readFileSync(p, "utf8");
-const jekyll = fs.existsSync("_projects");
-const root = jekyll ? "photos" : "assets/images";
+
+const root = "photos";
 const files = fs
   .readdirSync(root, { recursive: true })
   .map((f) => root + "/" + f.replaceAll("\\", "/"))
@@ -21,14 +21,12 @@ const paths = new Set(files);
 function inspect(v) {
   if (typeof v === "string" && /^(\/?photos\/|assets\/images\/)/.test(v) && !v.endsWith("/")) {
     const path = v.replace(/^\//, "");
-    if (path === "assets/images/education/healdsburg-high-logo.svg" && !paths.has(path))
-      return console.warn("Existing missing school logo", path);
     assert(paths.has(path), "Missing or wrong case: " + path);
     used.add(path);
   } else if (v && typeof v === "object") Object.values(v).forEach(inspect);
 }
 let routes;
-if (jekyll) {
+{
   routes = ["/", "/projects/", "/404.html"];
   for (const f of fs.readdirSync("_projects").filter((f) => f.endsWith(".md"))) {
     const p = parse(read("_projects/" + f).split(/^---\s*$/m)[1]);
@@ -39,23 +37,8 @@ if (jekyll) {
     inspect(p);
     routes.push(p.permalink);
   }
-} else {
-  const window = {};
-  for (const [, file] of read("index.html").matchAll(
-    /<script src="(assets\/(?:data\/[^"]+|js\/(?:projects|catalog))\.js)"/g
-  ))
-    vm.runInNewContext(read(file), { window }, { timeout: 1000 });
-  assert(window.PORTFOLIO_PROJECTS.length);
-  routes = ["/", "/project.html?id=unknown"];
-  for (const p of window.PORTFOLIO_PROJECTS) {
-    unique(p.id);
-    for (const k of ["title", "category", "status", "cardSummary", "tags", "gallery"])
-      assert(p[k], p.id + " missing " + k);
-    routes.push("/project.html?id=" + p.id);
-  }
-  inspect(window);
 }
-for (const f of ["index.html", ...(jekyll ? ["projects/index.html"] : ["project.html"])])
+for (const f of ["index.html", "projects/index.html"])
   for (const [, path] of read(f).matchAll(/(?:src|href)="([^"]+)"/g)) inspect(path);
 const inventory = files.map((path) => {
   const bytes = fs.readFileSync(path),

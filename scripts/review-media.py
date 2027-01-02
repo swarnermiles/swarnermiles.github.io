@@ -37,4 +37,3 @@ for item in items:
 
 (reports / "media.json").write_text(json.dumps(dict(items=items, candidates=pairs), indent=2))
 print(len(pairs), "similar pairs for human review,", sum(i["over1MiB"] for i in items), "over 1 MiB")
-

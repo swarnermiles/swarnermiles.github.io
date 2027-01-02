@@ -13,3 +13,10 @@ With Pillow and ffprobe installed, run python scripts/review-media.py after npm 
 Install browsers with npx playwright install. Build the current Jekyll tree and an isolated main checkout with bundle exec jekyll build. Point REFERENCE at the baseline _site directory. Run npm run browser. Without REFERENCE this is a smoke run only. Set ENGINE to firefox or webkit for another engine and SMOKE to 1 for two sizes. DEBUG_VIEWS=1 saves local viewport captures. External embeds are blocked. Review axe findings, Lighthouse reports and intentional differences manually. The live workflow checks HTTP availability only.
 
 For recovery record the starting SHA and create a separate topic branch. Revert the relevant commit with git revert, rerun checks and review the diff. Never force push main. Back up original media separately before replacement. Git cannot recover ignored originals. Check live routes after an approved release.
+
+
+## Review-only exports
+
+Run python scripts/preview-images.py followed by published photo paths. Pillow generates smaller WebP and, when supported, AVIF samples under ignored reports/previews. These lossy trials are for review only. Preserve the originals. Check fine details and color before proposing any change to delivery.
+
+Lighthouse measures the local homepage in the runner. Compare network bytes and scores over multiple runs. Chrome screenshots cover the first viewport, with lazy images forced to load for repeatability. Firefox and WebKit run two-width interaction smoke checks. An accessibility report is not a manual accessibility review.
