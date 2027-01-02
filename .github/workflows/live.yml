@@ -1,0 +1,15 @@
+name: Published site smoke check
+on:
+  workflow_dispatch:
+  page_build:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify public endpoints
+        run: |
+          for path in "" projects/ projects/ttt6/ assets/site.css; do
+            curl --fail --silent --show-error --location --retry 3 --max-time 30 "https://swarnermiles.github.io/$path" -o /dev/null
+          done

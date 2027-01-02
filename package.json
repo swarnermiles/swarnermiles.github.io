@@ -1,0 +1,20 @@
+{
+  "name": "portfolio-checks",
+  "private": true,
+  "scripts": {
+    "lint": "stylelint assets/site.css",
+    "test": "npm run lint && node scripts/check.mjs && node scripts/media.mjs",
+    "browser": "node scripts/browser.mjs",
+    "format:check": "prettier --check scripts/*.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "eslint": "^10.17.0",
+    "html-validate": "^11.30.0",
+    "lighthouse": "^13.9.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "stylelint": "^18.3.0",
+    "yaml": "^2.9.1"
+  }
+}

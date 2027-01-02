@@ -1,0 +1,6 @@
+reports/
+_site/
+vendor/
+package-lock.json
+*.html
+*.md

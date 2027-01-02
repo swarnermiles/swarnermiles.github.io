@@ -1,0 +1,55 @@
+name: Portfolio checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: candidate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run format:check
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          working-directory: candidate
+          ruby-version: '3.3'
+          bundler-cache: true
+      - run: bundle exec jekyll build
+      - run: bundle exec jekyll build --source ../baseline --destination ../baseline/_site
+      - run: npx --no-install html-validate "_site/**/*.html"
+
+      - run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - run: npm run browser
+        env:
+          REFERENCE: ../baseline/_site
+      - run: ENGINE=firefox SMOKE=1 npm run browser
+      - run: ENGINE=webkit SMOKE=1 npm run browser
+      - name: Measure local home page
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory _site &
+          server=$!
+          trap 'kill "$server"' EXIT
+          npx --no-install lighthouse http://127.0.0.1:8080/ --quiet --chrome-flags="--headless" --output=json --output-path=reports/lighthouse.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-checks
+          path: candidate/reports/*.json
+          retention-days: 7
