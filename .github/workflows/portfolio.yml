@@ -1,0 +1,63 @@
+name: Portfolio checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: candidate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run format:check
+
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./candidate
+          destination: ./candidate/_site
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./baseline
+          destination: ./baseline/_site
+      - name: Report generated site differences
+        run: |
+          if [[ "$GITHUB_REF" == refs/heads/codex/portfolio-maintenance ]]; then
+            diff -qr ../baseline/_site _site
+          else
+            diff -qr ../baseline/_site _site || test "$?" = 1
+          fi
+      - run: npx --no-install html-validate "_site/**/*.html"
+
+      - run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - run: npm run browser
+        env:
+          REFERENCE: ../baseline/_site
+      - run: ENGINE=firefox SMOKE=1 npm run browser
+      - run: ENGINE=webkit SMOKE=1 npm run browser
+      - name: Measure local home page
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory _site &
+          server=$!
+          trap 'kill "$server"' EXIT
+          npx --no-install lighthouse http://127.0.0.1:8080/ --quiet --chrome-flags="--headless" --output=json --output-path=reports/lighthouse.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-checks
+          path: candidate/reports/*.json
+          retention-days: 7

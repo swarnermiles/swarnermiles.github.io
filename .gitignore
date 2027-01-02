@@ -4,3 +4,7 @@
 /.jekyll-metadata
 /.bundle/
 /vendor/bundle/
+
+node_modules/
+reports/
+.image-sources/

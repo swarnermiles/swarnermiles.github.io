@@ -41,3 +41,6 @@ The gallery uses `thumbnail`. The detail page uses `image` for the lead photo an
 ## Link a CAD release
 
 Publish the CAD files as assets on a GitHub Release in their project repository. Add `release_url` to the project’s front matter using the tagged release page URL, for example `https://github.com/OWNER/REPO/releases/tag/v1.0.0`. The project page displays a **CAD release** link when this field is set.
+
+
+See [maintenance checks and recovery](docs/maintenance.md).
