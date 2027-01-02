@@ -55,7 +55,7 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           npx --no-install lighthouse http://127.0.0.1:8080/ --quiet --chrome-flags="--headless" --output=json --output-path=reports/lighthouse.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: portfolio-checks
