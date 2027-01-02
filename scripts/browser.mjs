@@ -1,12 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { chromium, firefox, webkit } from "playwright";
 const routes = JSON.parse(fs.readFileSync("reports/routes.json"));
-const personal = fs.existsSync("_projects");
-const dir = personal ? "_site" : ".";
+
+const dir = "_site";
 const engine = process.env.ENGINE || "chromium";
 const browser = await { chromium, firefox, webkit }[engine].launch({
   channel: process.env.CHANNEL,
@@ -28,13 +28,6 @@ const sizes = process.env.SMOKE
       [1920, 1080],
       [2560, 1440],
     ];
-function local(root, url) {
-  const [name, query] = url.split("?");
-  return (
-    pathToFileURL(path.resolve(root, "." + name + (name.endsWith("/") ? "index.html" : ""))).href +
-    (query ? "?" + query : "")
-  );
-}
 async function capture(root, reference) {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   await page.route(/^https?:/, (route) => {
@@ -50,29 +43,26 @@ async function capture(root, reference) {
   page.setDefaultTimeout(6000);
   for (const url of routes) {
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto(personal ? "http://portfolio.test" + url : local(root, url));
+    await page.goto("http://portfolio.test" + url);
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all(
         [...document.images].map((i) => {
           i.loading = "eager";
-          return i.decode().catch(() => {});
+          i.decoding = "sync";
+          return i.decode();
         })
       );
     });
     {
-      if (personal) assert(await page.locator("main h1").count(), url);
+      assert(await page.locator("main h1").count(), url);
       const links = await page
         .locator("a[href],img[src],source[src],script[src],link[href]")
         .evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href") || n.getAttribute("src")));
       for (const href of links.filter((x) => x && !/^(?:[a-z]+:|\/\/)/i.test(x))) {
         const u = new URL(href, "https://local" + url);
         const file = decodeURIComponent(u.pathname);
-        if (
-          file !== "/assets/images/education/healdsburg-high-logo.svg" &&
-          !fs.existsSync(path.join(root, file))
-        )
-          errors.push(url + " missing " + file);
+        if (!fs.existsSync(path.join(root, file))) errors.push(url + " missing " + file);
         if (u.searchParams.has("id") && !routes.includes(u.pathname + u.search)) errors.push(href);
         if (
           u.hash &&
@@ -93,13 +83,7 @@ async function capture(root, reference) {
     }
     for (const [width, height] of sizes) {
       await page.setViewportSize({ width, height });
-      for (const theme of personal ? ["dark"] : ["light", "dark"]) {
-        if (!personal)
-          await page.evaluate((t) => {
-            if (document.documentElement.dataset.theme !== t)
-              document.querySelector(".theme-toggle").click();
-            if (document.documentElement.dataset.theme !== t) throw Error("theme");
-          }, theme);
+      for (const theme of ["dark"]) {
         await page.evaluate(async () => {
           await Promise.all(
             [...document.images]
@@ -111,44 +95,27 @@ async function capture(root, reference) {
           () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))
         );
         const key = [url, width, theme].join(" ");
-        const hash = createHash("sha256")
-          .update(
-            await page.screenshot({
-              path: process.env.DEBUG_VIEWS
-                ? "reports/" + (reference ? "a" : "b") + key.replace(/[^a-z0-9]/gi, "_") + ".png"
-                : undefined,
-              animations: "disabled",
-              timeout: 10000,
-            })
-          )
-          .digest("hex");
+        let hash;
+        let stable = 0;
+        for (let sample = 0; sample < 12; sample++) {
+          await page.waitForTimeout(100);
+          const pixels = await page.screenshot({ animations: "disabled", timeout: 10000 });
+          const current = createHash("sha256").update(pixels).digest("hex");
+          stable = current === hash ? stable + 1 : 0;
+          hash = current;
+          if (stable >= 2) {
+            if (process.env.DEBUG_VIEWS)
+              fs.writeFileSync(
+                "reports/" + (reference ? "a" : "b") + key.replace(/[^a-z0-9]/gi, "_") + ".png",
+                pixels
+              );
+            break;
+          }
+        }
+        if (stable < 2) errors.push("unstable " + key);
         if (!reference && hashes[key] && hashes[key] !== hash)
           errors.push("visual difference " + key);
         hashes[key] = hash;
-      }
-    }
-    if (!personal) {
-      const video = page.locator("video");
-      if (await video.count())
-        assert(
-          await video.evaluate((v) => v.controls && v.muted && !!v.querySelector("source[src]"))
-        );
-      const gallery = page.locator(".gallery-open").first();
-      if (await gallery.count()) {
-        await gallery.focus();
-        await page.keyboard.press("Enter");
-        assert(await page.locator("dialog[open]").count());
-        await page.keyboard.press("Escape");
-      }
-      if (url === "/") {
-        await page.setViewportSize({ width: 390, height: 844 });
-        await page.locator(".menu-toggle").click();
-        assert(await page.locator("#primary-nav.is-open").count());
-        for (const f of await page.locator("[data-filter]").all()) {
-          await f.evaluate((n) => n.click());
-          assert.equal(await f.getAttribute("aria-pressed"), "true");
-        }
-        assert(fs.existsSync("assets/documents/resume.pdf"));
       }
     }
   }

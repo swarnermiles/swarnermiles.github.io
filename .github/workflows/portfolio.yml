@@ -34,6 +34,8 @@ jobs:
         with:
           source: ./baseline
           destination: ./baseline/_site
+      - name: Report generated site differences
+        run: diff -qr ../baseline/_site _site || test "$?" = 1
       - run: npx --no-install html-validate "_site/**/*.html"
 
       - run: npx --no-install playwright install --with-deps chromium firefox webkit
