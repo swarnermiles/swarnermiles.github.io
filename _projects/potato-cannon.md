@@ -28,6 +28,6 @@ tags:
   - "rocketry"
 hours: 6
 featured: true
-slides: "https://docs.google.com/presentation/d/e/2PACX-1vT4yJwqs67i3ICd3Pe01n1CbTV7XkmXRPViS2n-Uac3PHDKD4XvmQoHg8IgiUCsP5Src7vdgHs5YSSn/pub?start=false&loop=false&delayms=3000"
+slides: "https://docs.google.com/presentation/d/e/2PACX-1vT4yJwqs67i3ICd3Pe01n1CbTV7XkmXRPViS2n-Uac3PHDKD4XvmQoHg8IgiUCsP5Src7vdgHs5YSSn/pubembed?start=false&loop=false&delayms=3000"
 ---
 I helped construct and perform data analysis for an AP Physics group final project. We explored classic kinematics and projectile motion, and ended up with a powerful air-powered potato cannon. I learned how to do: video analysis, PVC construction, water sprinkler valve 'hacking', and group collaboration skills. Build reference inspired by M. Beckler’s pneumatic cannon guide.

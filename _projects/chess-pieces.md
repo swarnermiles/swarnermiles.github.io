@@ -18,6 +18,6 @@ tags:
   - "education"
   - "PLTW 11th Grade"
 hours: 8
-slides: "https://docs.google.com/presentation/d/e/2PACX-1vTUQbqf46omWsRtgfVlhXO_J7opA75zJYyJGarzpkpoygRncOEziXBwhtD2ofu6g03XTkxY35b4J9rK/pub?start=false&loop=false&delayms=3000"
+slides: "https://docs.google.com/presentation/d/e/2PACX-1vTUQbqf46omWsRtgfVlhXO_J7opA75zJYyJGarzpkpoygRncOEziXBwhtD2ofu6g03XTkxY35b4J9rK/pubembed?start=false&loop=false&delayms=3000"
 ---
 PLTW historical design challenge, modeled and 3D printed chess pieces based on the works of Richard Dick Teague (AMC Pacer)

@@ -26,6 +26,6 @@ tags:
   - "engineering"
 hours: 12
 featured: true
-slides: "https://docs.google.com/presentation/d/e/2PACX-1vTxwjdSn9kxQQGSYTlLvOEcRRU5lcUBkuHie-7X3gaDQ_OBiqzQmRjMKGNPELYXgvuc5KmZ2hwpl9qJ/pub?start=false&loop=false&delayms=3000"
+slides: "https://docs.google.com/presentation/d/e/2PACX-1vTxwjdSn9kxQQGSYTlLvOEcRRU5lcUBkuHie-7X3gaDQ_OBiqzQmRjMKGNPELYXgvuc5KmZ2hwpl9qJ/pubembed?start=false&loop=false&delayms=3000"
 ---
 This project was completed as part of my 10th grade Chemistry class, where I decided to create a nine inch square puzzle from 6061 aluminum. The pieces were waterjet-cut and then anodized to explore surface coating and material transformation. Each piece was measured using micrometers to assess the thickness increase from anodizing. The process taught me how to handle hazardous chemicals safely and showed how much you can accomplish using everyday resources from the hardware store.
