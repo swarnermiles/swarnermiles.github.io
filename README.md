@@ -11,6 +11,8 @@ Open `http://localhost:4000/`. Run `bundle exec jekyll build` to generate `_site
 
 ## Add a project
 
+For a complete walkthrough, follow [CONTRIBUTING.md](CONTRIBUTING.md) to turn a description, photos, video or CAD into a portfolio entry.
+
 1. Put the photos in `photos/projects/<slug>/`.
 2. Create `_projects/<slug>.md` with the front matter below, then write the description in Markdown.
 3. Set `gallery_order` to an unused number. Lower numbers appear first. Keep the permalink stable after publishing, including its letter case.
