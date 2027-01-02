@@ -49,6 +49,6 @@ I sliced all five revised holders upright in PrusaSlicer at a 0.20 mm layer heig
 
 ## Credits
 
-The study screenshots are from Autodesk Fusion. The assembly renders show my revised designs. I used Apple’s dimensional drawings as references for phone geometry and alignment.
+I used OpenAI Codex to create this project page and to help create the separate generative design studies for the iPhone 14, 15, 16, and 17; the iPhone 13 mini design was my original. The study screenshots are from Autodesk Fusion. The assembly renders show my revised designs. I used Apple’s dimensional drawings as references for phone geometry and alignment.
 
 Apple and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. This independent project is not affiliated with, sponsored by or endorsed by Apple Inc.
