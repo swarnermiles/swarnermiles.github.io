@@ -2,6 +2,7 @@
 title: "PLTW: Historical Design Chess Pieces"
 slug: "chess-pieces"
 permalink: "/projects/chess-pieces/"
+published_at: "2025-05-29T20:21:07Z"
 gallery_order: 5
 summary: "Historical design research and modeling in Fusion 360."
 thumbnail: "/photos/projects/chess-pieces/chess (1).webp"

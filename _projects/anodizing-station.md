@@ -2,6 +2,7 @@
 title: "Anodizing Station"
 slug: "anodizing-station"
 permalink: "/projects/anodizing-station/"
+published_at: "2025-05-29T20:21:07Z"
 gallery_order: 2
 summary: "Custom aluminum anodizing setup for bike parts and engineering art."
 thumbnail: "/photos/projects/anodizing-station/anodize (2).webp"

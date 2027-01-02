@@ -2,6 +2,7 @@
 title: "Landscape Wireless Charging Stand"
 slug: "landscape-charger"
 permalink: /projects/landscape-charger/
+published_at: "2027-01-02T04:13:57Z"
 gallery_order: 12
 summary: "I designed and tested a stand for my iPhone 13 mini, then built an AI workflow to adapt it for friends."
 thumbnail: "/photos/projects/landscape-charger/card.webp"

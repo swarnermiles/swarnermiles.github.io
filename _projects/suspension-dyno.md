@@ -2,6 +2,7 @@
 title: "Senior Project: DIY Suspension Dyno"
 slug: "suspension-dyno"
 permalink: "/projects/suspension-dyno/"
+published_at: "2025-05-29T20:21:07Z"
 gallery_order: 1
 summary: "Scotch Yoke-based suspension dyno for testing bike shocks."
 thumbnail: "/photos/projects/suspension-dyno/dyno (1).webp"

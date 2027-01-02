@@ -2,6 +2,7 @@
 title: "TTT6: A Physical 6×6×6 Strategy Display"
 slug: "ttt6"
 permalink: "/projects/ttt6/"
+published_at: "2026-12-26T04:19:14Z"
 gallery_order: 11
 summary: "A MATLAB tic-tac-toe assignment grew into a 216-cell, LED-lit physical model for visualizing a 6×6×6 strategy."
 thumbnail: "/photos/projects/ttt6/display-render.webp"

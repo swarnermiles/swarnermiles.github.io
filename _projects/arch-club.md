@@ -2,6 +2,7 @@
 title: "ARCH Club Design Village Fabrication"
 slug: "arch-club"
 permalink: "/projects/arch-club/"
+published_at: "2026-12-26T01:23:04Z"
 gallery_order: 9
 summary: "Production planning, CNC plywood fabrication, and design-for-manufacturing support for SRJC’s Cal Poly Design Village entry."
 thumbnail: "/photos/projects/arch-club/cnc-router.webp"

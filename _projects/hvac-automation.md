@@ -2,6 +2,7 @@
 title: "Smart Home Analog HVAC Control"
 slug: "hvac-automation"
 permalink: "/projects/hvac-automation/"
+published_at: "2025-05-29T20:21:07Z"
 gallery_order: 6
 summary: "Design Challenge from Sonoma Clean Power, ESP32 Project"
 thumbnail: "/photos/projects/chess-pieces/chess (1).webp"

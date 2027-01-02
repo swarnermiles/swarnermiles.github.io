@@ -2,6 +2,7 @@
 title: "Potato Cannon"
 slug: "potato-cannon"
 permalink: "/projects/potato-cannon/"
+published_at: "2025-05-29T20:21:07Z"
 gallery_order: 3
 summary: "A fun AP Physics project demonstrating projectile motion."
 thumbnail: "/photos/projects/potato-cannon/potato (4).webp"

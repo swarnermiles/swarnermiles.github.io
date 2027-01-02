@@ -2,6 +2,7 @@
 title: "PLTW: AI Robotics Design Challenge"
 slug: "Peek-a-Pet-Bowls"
 permalink: "/projects/Peek-a-Pet-Bowls/"
+published_at: "2025-05-29T20:21:07Z"
 gallery_order: 8
 summary: "AI image recognition powered pet feeder"
 thumbnail: "/photos/projects/chess-pieces/chess (1).webp"
